@@ -7,10 +7,18 @@ import java.nio.charset.StandardCharsets;
 
 import de.tabit.test.alexandria.engine.api.IAlexandriaGameEngine;
 import de.tabit.test.alexandria.engine.dummy.DummyEngine;
+import de.tabit.test.alexandria.engine.impl.AlexandriaGameEngine;
 
 public class AlexandriaSimulation {
 
-    private static final Boolean USE_DUMMY_ENGINE = Boolean.TRUE;
+    private static final Boolean USE_DUMMY_ENGINE = Boolean.FALSE;
+
+    /**
+     * Single shared reader: creating a new BufferedReader per input would swallow buffered stdin
+     * lines, which breaks the game for piped/non-interactive input.
+     */
+    private static final BufferedReader STDIN =
+            new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
 
     public static void main(String[] args) {
         IAlexandriaGameEngine gameEngine = locateGameEngine();
@@ -58,14 +66,13 @@ public class AlexandriaSimulation {
         if (USE_DUMMY_ENGINE) {
             return new DummyEngine();
         }
-        throw new IllegalStateException("Working engine not yet implemented!");
+        return new AlexandriaGameEngine();
     }
 
     private static Integer userInput()
     {
         try {
-            BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
-            String line = reader.readLine();
+            String line = STDIN.readLine();
             if (line == null) {
                 System.err.println("Invalid user input. Please try again");
                 return null;

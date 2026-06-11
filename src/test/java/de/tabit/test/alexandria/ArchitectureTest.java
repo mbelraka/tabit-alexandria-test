@@ -32,7 +32,7 @@ class ArchitectureTest {
 
     @ArchTest
     static final ArchRule engineImplementationsAreOnlyAccessedViaApi = classes()
-            .that().resideInAPackage("..engine.dummy..")
+            .that().resideInAnyPackage("..engine.dummy..", "..engine.impl..")
             .should().onlyBeAccessed().byClassesThat()
-            .resideInAnyPackage("..engine.dummy..", "..simulation..");
+            .resideInAnyPackage("..engine.dummy..", "..engine.impl..", "..simulation..");
 }
