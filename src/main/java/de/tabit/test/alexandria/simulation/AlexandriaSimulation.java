@@ -1,11 +1,12 @@
 package de.tabit.test.alexandria.simulation;
 
-import de.tabit.test.alexandria.engine.api.IAlexandriaGameEngine;
-import de.tabit.test.alexandria.engine.dummy.DummyEngine;
+import static java.lang.String.format;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 
-import static java.lang.String.format;
+import de.tabit.test.alexandria.engine.api.IAlexandriaGameEngine;
+import de.tabit.test.alexandria.engine.dummy.DummyEngine;
 
 public class AlexandriaSimulation {
 
@@ -63,8 +64,12 @@ public class AlexandriaSimulation {
     private static Integer userInput()
     {
         try {
-            BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+            BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
             String line = reader.readLine();
+            if (line == null) {
+                System.err.println("Invalid user input. Please try again");
+                return null;
+            }
             Integer value = Integer.valueOf(line);
             return value;
         } catch (IOException | NumberFormatException e) {

@@ -1,11 +1,11 @@
 package de.tabit.test.alexandria.engine.dummy;
 
-import de.tabit.test.alexandria.engine.api.IAlexandriaGameEngine;
+import static java.lang.String.format;
 
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static java.lang.String.format;
+import de.tabit.test.alexandria.engine.api.IAlexandriaGameEngine;
 
 public class DummyEngine implements IAlexandriaGameEngine {
 
